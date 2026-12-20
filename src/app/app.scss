@@ -5,7 +5,6 @@ header {
   top: 0;
   z-index: 100;
   background: #26a9e2;
-  margin-bottom: 20px;
   .nav {
     width: 80%;
     max-width: 1200px;
@@ -21,6 +20,12 @@ header {
   font-weight: bold;
   font-size: 1.2rem;
   text-transform: uppercase;
+  display:flex;
+  align-items: center;
+  gap:10px;
+  img{
+    width:5%;
+  }
 }
 
 .nav-links {
@@ -46,19 +51,3 @@ header {
   opacity: 1;
 }
 
-.buttons {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.btn {
-  padding: 12px 30px;
-  border-radius: 25px;
-  font-size: 0.75rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background-color 0.3s, color 0.3s;
-  cursor: pointer;
-}

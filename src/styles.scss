@@ -45,3 +45,44 @@ body {
   display: block;
   max-width: 230px;
 }
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+  cursor: pointer;
+}
+
+.btn-hire {
+  background-color: #ffffff;
+  color: #2476d0;
+  border: 1px solid #ffffff;
+}
+
+.btn-hire:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.btn-portfolio {
+  background-color: #ffffff;
+  color: #2476d0;
+  border: 1px solid transparent;
+}
+
+.btn-portfolio:hover {
+  background-color: #2476d0;
+  color: #ffffff;
+  border-color: #2476d0;
+}
