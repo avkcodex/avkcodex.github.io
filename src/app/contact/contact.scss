@@ -1,0 +1,192 @@
+// Theme tokens
+$bg-hero: #f9f6ee;
+$bg-surface: #ffffff;
+$color-navy: #0f2537;
+$color-text: #1c2d3d;
+$color-muted: #5a6a79;
+$color-orange: #f5941e;
+$color-orange-hover: #e08212;
+$color-border: #eceff1;
+$color-divider: #eef0f2;
+
+$icon-blue-bg: #e5ecfc;
+$icon-blue-fg: #2b4570;
+$icon-purple-bg: #ede5fb;
+$icon-purple-fg: #462a6f;
+$icon-red-bg: #fce5e5;
+$icon-red-fg: #7e2b2e;
+
+$radius-card: 10px;
+$radius-pill: 6px;
+$shadow-card: 0 12px 32px -4px rgba($color-navy, 0.08),
+              0 4px 12px -2px rgba($color-navy, 0.04);
+$container-max: 1060px;
+
+.contact-section {
+  background: linear-gradient(
+    to bottom,
+    $bg-hero 0%,
+    $bg-hero 52%,
+    $bg-surface 52%,
+    $bg-surface 100%
+  );
+  padding: clamp(3rem, 7vw, 5.5rem) 1.5rem 4rem;
+
+  .container {
+    max-width: $container-max;
+    margin-inline: auto;
+  }
+
+  // Hero heading & subtitle
+  .hero-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+
+    h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      font-weight: 800;
+      color: $color-navy;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      text-wrap: balance;
+
+      span {
+        color: $color-orange;
+      }
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: $color-text;
+      font-weight: 500;
+      margin: 0;
+    }
+  }
+
+  // 3-column responsive card grid
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-card {
+    background-color: $bg-surface;
+    border-radius: $radius-card;
+    box-shadow: $shadow-card;
+    border: 1px solid rgba($color-navy, 0.04);
+    padding: 2.25rem 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .icon-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.75rem;
+
+      &.blue {
+        background-color: $icon-blue-bg;
+        color: $icon-blue-fg;
+      }
+
+      &.purple {
+        background-color: $icon-purple-bg;
+        color: $icon-purple-fg;
+      }
+
+      &.red {
+        background-color: $icon-red-bg;
+        color: $icon-red-fg;
+      }
+    }
+
+    h2 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: $color-navy;
+      margin: 0 0 0.35rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: $color-muted;
+      margin: 0 0 1.75rem;
+    }
+
+    .card-footer {
+      width: 100%;
+      border-top: 1px solid $color-divider;
+      padding-top: 1.35rem;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-chat {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: $color-orange;
+      color: $bg-surface;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.72rem 1.25rem;
+      border-radius: $radius-pill;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+
+      &:hover {
+        background-color: $color-orange-hover;
+        transform: translateY(-1px);
+      }
+    }
+
+    .contact-link {
+      text-decoration: none;
+      color: $color-navy;
+      font-size: 1.02rem;
+      font-weight: 700;
+      padding: 0.55rem 0;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $color-orange;
+      }
+    }
+  }
+
+  // Bottom availability banner
+  .info-banner {
+    background-color: $bg-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-card;
+    box-shadow: 0 4px 16px rgba($color-navy, 0.03);
+    padding: 1.35rem 2rem;
+    text-align: center;
+    font-size: 0.975rem;
+    font-weight: 500;
+    color: $color-text;
+  }
+
+  @media (max-width: 860px) {
+    background: linear-gradient(
+      to bottom,
+      $bg-hero 0%,
+      $bg-hero 320px,
+      $bg-surface 320px,
+      $bg-surface 100%
+    );
+  }
+}

@@ -1,56 +1,112 @@
-  
-<section>
-     <h1 class="mt-5">
-                            UI Architect & Designer | Expert in Angular, HTML5, CSS3, SCSS & JS | 
-                            Enthusiastic DSA, AI, LLM, Node.js & Fastify Backend Learner | Building Scalable End-to-End Systems                
-     </h1>
-</section>
-<div class="stepper-container">
-        <div class="spine"></div>
-
-        <div class="step right">
-            <div class="node color-1"></div>
-            <div class="content">
-                <h3>MARKETING MY FIRM</h3>
-                <p>Up until now, we have solely relied on word of mouth to market our business. However, I am interested in exploring the complexities of marketing and would like to initiate a marketing campaign.</p>
-            </div>
-        </div>
-
-        <div class="step left">
-            <div class="node color-2"></div>
-            <div class="content">
-                <span class="step-number color-text-2">02</span>
-                <h3>START A NEW BUSINESS</h3>
-                <p>In the last few months, I have initiated the process of automating my firm to reduce the need for daily oversight while I establish a new business venture.</p>
-            </div>
-        </div>
-
-        <div class="step right">
-            <div class="node color-3"></div>
-            <div class="content">
-                <span class="step-number color-text-3">03</span>
-                <h3>WORK</h3>
-                <p>After completing my studies, I plan to find a job that enables me to develop my technical skills and continue to learn in a professional environment.</p>
-            </div>
-        </div>
-
-        <div class="step left">
-            <div class="node color-4"></div>
-            <div class="content">
-                <span class="step-number color-text-4">04</span>
-                <h3>MBA</h3>
-                <p>I plan to pursue an MBA after gaining sufficient experience in the business world to provide me with technical knowledge and broader understanding.</p>
-            </div>
-        </div>
-
-        <div class="step right">
-            <div class="node color-5"></div>
-            <div class="content">
-                <span class="step-number color-text-5">05</span>
-                <h3>BOOTSTRAPPED STARTUP</h3>
-                <p>After accumulating experience, I aspire to embark on an entrepreneurial journey and establish a startup that addresses specific audience issues.</p>
-            </div>
-        </div>
-        
-        <div class="final-arrow"></div>
+<article class="media-kit">
+  <header class="kit-header">
+    <div class="identity-row">
+      <div class="name-block">
+        <h1>{{ profile.name }}</h1>
+        <p class="role">- {{ profile.role }}</p>
+      </div>
+      <div class="diagonal-divider" aria-hidden="true"></div>
+      <div class="handle">{{ profile.handle }}</div>
     </div>
+
+    <div class="hero-grid">
+      <div class="portrait-box">
+        <img [src]="profile.portraitUrl" [alt]="profile.name + ' portrait'" />
+      </div>
+
+      <div class="meta-column">
+        <div class="contact-strip">
+          @for (item of contacts; track item.label) {
+            <div class="contact-item">
+              <span class="icon-ring" aria-hidden="true">{{ item.short }}</span>
+              <span>{{ item.value }}</span>
+            </div>
+          }
+        </div>
+
+        <section class="about-block" aria-labelledby="about-heading">
+          <h2 id="about-heading">About Me</h2>
+          <p>{{ profile.about }}</p>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <div class="kit-body">
+    <section class="kit-section" aria-labelledby="edu-heading">
+      <div class="section-heading-row">
+        <h2 id="edu-heading">Education</h2>
+        <span class="section-tag">- Experiences</span>
+      </div>
+
+      <div class="two-col-grid">
+        @for (edu of education; track edu.title) {
+          <div class="entry">
+            <h3>{{ edu.title }}</h3>
+            <p class="meta">{{ edu.meta }}</p>
+            <p class="desc">{{ edu.description }}</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="kit-section" aria-labelledby="services-heading">
+      <div class="section-heading-row">
+        <h2 id="services-heading">Services</h2>
+        <span class="section-tag">- Partnerships</span>
+      </div>
+
+      <div class="three-col-grid">
+        @for (service of services; track service.platform) {
+          <article class="service-card">
+            <h3>{{ service.platform }}</h3>
+            <ul>
+              @for (deliverable of service.deliverables; track deliverable) {
+                <li>{{ deliverable }}</li>
+              }
+            </ul>
+            <div class="price-block">
+              <span class="price-label">{{ service.rateLabel }}</span>
+              <strong class="price-range">{{ service.rateRange }}</strong>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="kit-section" aria-labelledby="insight-heading">
+      <div class="section-heading-row">
+        <h2 id="insight-heading">Insight</h2>
+        <span class="section-tag">- Social Media</span>
+      </div>
+
+      <div class="three-col-grid">
+        @for (stat of insights; track stat.platform) {
+          <div class="stat-card">
+            <span class="stat-badge" aria-hidden="true">{{ stat.badge }}</span>
+            <div class="stat-copy">
+              <strong>{{ stat.metric }}</strong>
+              <span>{{ stat.label }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="kit-section" aria-labelledby="clients-heading">
+      <div class="section-heading-row">
+        <h2 id="clients-heading">Clients</h2>
+        <span class="section-tag">- Previous Partnerships</span>
+      </div>
+
+      <div class="three-col-grid">
+        @for (client of clients; track client.id) {
+          <div class="client-card">
+            <span class="client-mark" aria-hidden="true"></span>
+            <span>{{ client.name }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</article>
