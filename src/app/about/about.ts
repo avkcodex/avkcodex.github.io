@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 @Component({
-  selector: 'app-profile',
+  selector: 'app-about',
   imports: [RouterModule],
-  templateUrl: './profile.html',
-  styleUrl: './profile.scss',
+  templateUrl: './about.html',
+  styleUrl: './about.scss',
 })
-export class ProfileComponent {
+export class AboutComponent {
 
 }

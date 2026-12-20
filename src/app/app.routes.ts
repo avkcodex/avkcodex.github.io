@@ -1,11 +1,23 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  {
-    path: 'profile',
+ {
+    path: 'home',
     loadComponent: () =>
-      import('./profile/profile')
-        .then(m => m.ProfileComponent)
+      import('./home/home')
+        .then(m => m.HomeComponent)
+  },
+  {
+    path: 'about',
+    loadComponent: () =>
+      import('./about/about')
+        .then(m => m.AboutComponent)
+  },
+  {
+    path: 'portfolio',
+    loadComponent: () =>
+      import('./portfolio/portfolio')
+        .then(m => m.PortfolioComponent)
   },
    {
     path: 'bookmarks',
@@ -14,8 +26,14 @@ export const routes: Routes = [
         .then(m => m.BookmarkPagesComponent)
   },
   {
+    path: 'contact',
+    loadComponent: () =>
+      import('./contact/contact')
+        .then(m => m.ContactComponent)
+  },
+  {
     path: '',
-    redirectTo: 'bookmarks',
+    redirectTo: 'home',
     pathMatch: 'full'
   }
 ];

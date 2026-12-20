@@ -1,0 +1,35 @@
+.feature-section{
+    display: grid;
+    margin: 0 auto;
+    max-width: 1200px;
+    width: 100%;
+    gap:15px;
+    border-bottom: 1px dashed #2476d0;
+    padding-bottom: 15px;
+    .image-col{
+        margin:0 auto;
+    img {
+        width: 50%;
+        height: auto;
+        border-radius: 10px;
+        margin:0 auto;
+        display:flex;
+     }
+    }
+    }
+     .buttons{
+        display: flex;
+        margin:0 auto;
+     }
+     .btn-project {
+            background-color: #ffffff;
+            color: #2476d0;
+            border: 1px solid #0486ff;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .btn-project:hover {
+            background-color: transparent;
+            color: #013f9b;
+        }
